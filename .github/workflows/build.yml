@@ -1,0 +1,19 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Without the library of Xsens, because it must not be copied here. The one file that uses it,
+# station.cpp, is not built here: build it on a computer that has it, before a change is merged.
+env: {CMAKE_ARGS: -DWITH_XDA=OFF}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev
+      - run: make build

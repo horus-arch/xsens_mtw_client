@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>xsens_mtw_client</name>
+  <version>0.0.1</version>
+  <description>
+    C++ library that reads Xsens MTw motion trackers through their Awinda station: acceleration, rotation
+    speed, magnetic field and orientation of each sensor, all at the same moment. It does not need ROS.
+    It needs the Xsens Device API, which must be downloaded from Xsens.
+  </description>
+  <maintainer email="diogo.roseira.sil@gmail.com">DRSCODEX</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>cmake</buildtool_depend>
+  <test_depend>gtest</test_depend>
+
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>
